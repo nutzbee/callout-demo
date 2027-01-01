@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Callout — Memecoin Callouts with Live PnL</title>
+  <meta name="description" content="The social platform for memecoin callouts. Link real positions from pump.fun, fomo, X Layer & BNB. Track live PnL. Follow top callers." />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            bg: '#0a0a0f',
-            card: '#12121a',
-            border: '#1e1e2e',
+            bg: '#07070c',
+            card: '#0f0f17',
+            border: '#1c1c2a',
             accent: '#00f0a0',
             accent2: '#ff3d71',
             muted: '#8b8b9e',
@@ -26,549 +27,285 @@
     }
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
-    body { background: #0a0a0f; }
-    .glow { box-shadow: 0 0 20px rgba(0, 240, 160, 0.15); }
-    .glow-red { box-shadow: 0 0 20px rgba(255, 61, 113, 0.15); }
-    .pnl-up { color: #00f0a0; }
-    .pnl-down { color: #ff3d71; }
-    .scrollbar-hide::-webkit-scrollbar { display: none; }
-    .token-badge { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); }
-    @keyframes pulse-green {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.6; }
+    body { background: #07070c; overflow-x: hidden; }
+    .glow { box-shadow: 0 0 40px rgba(0, 240, 160, 0.12); }
+    .glow-strong { box-shadow: 0 0 60px rgba(0, 240, 160, 0.25); }
+    .gradient-text {
+      background: linear-gradient(135deg, #00f0a0 0%, #00d4ff 50%, #00f0a0 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 3s linear infinite;
     }
-    .live-dot { animation: pulse-green 1.5s infinite; }
-    .tab-active { border-bottom: 2px solid #00f0a0; color: #00f0a0; }
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 240, 160, 0.18), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 50%, rgba(0, 180, 255, 0.1), transparent);
+    }
+    .feature-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .feature-card:hover { border-color: rgba(0, 240, 160, 0.5); transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 40px rgba(0, 240, 160, 0.15); }
+    .logo-mark { animation: logoPulse 2.5s ease-in-out infinite; }
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(0,240,160,0.4)); }
+      50% { transform: scale(1.08); filter: drop-shadow(0 0 16px rgba(0,240,160,0.7)); }
+    }
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #00f0a0;
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: floatUp 8s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+    }
+    .fade-up { opacity: 0; transform: translateY(30px); animation: fadeUp 0.8s ease forwards; }
+    .fade-up-delay-1 { animation-delay: 0.1s; }
+    .fade-up-delay-2 { animation-delay: 0.2s; }
+    .fade-up-delay-3 { animation-delay: 0.3s; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .btn-shine { position: relative; overflow: hidden; }
+    .btn-shine::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: skewX(-20deg);
+      animation: shine 3s ease-in-out infinite;
+    }
+    @keyframes shine {
+      0% { left: -60%; }
+      20%, 100% { left: 120%; }
+    }
+    .live-badge { position: relative; }
+    .live-badge::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1px solid rgba(0,240,160,0.4);
+      animation: ringPulse 2s ease-out infinite;
+    }
+    @keyframes ringPulse {
+      0% { transform: scale(0.95); opacity: 1; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
   </style>
 </head>
-<body class="text-white font-sans antialiased min-h-screen">
+<body class="text-white font-sans antialiased relative">
 
-  <!-- Header -->
-  <header class="sticky top-0 z-50 border-b border-border bg-bg/90 backdrop-blur-md">
-    <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-xl bg-accent/20 flex items-center justify-center glow">
-          <span class="text-accent font-bold text-lg">C</span>
-        </div>
-        <div>
-          <h1 class="font-bold text-lg tracking-tight">Callout</h1>
-          <p class="text-[10px] text-muted -mt-0.5">Live PnL • Linked Positions</p>
-        </div>
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="particle" style="left:10%; animation-delay:0s; animation-duration:7s;"></div>
+    <div class="particle" style="left:25%; animation-delay:2s; animation-duration:9s;"></div>
+    <div class="particle" style="left:45%; animation-delay:1s; animation-duration:8s;"></div>
+    <div class="particle" style="left:65%; animation-delay:3.5s; animation-duration:10s;"></div>
+    <div class="particle" style="left:80%; animation-delay:0.5s; animation-duration:7.5s;"></div>
+    <div class="particle" style="left:92%; animation-delay:4s; animation-duration:11s;"></div>
+  </div>
+
+  <nav class="fixed top-0 inset-x-0 z-50 border-b border-border/60 bg-bg/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <svg class="logo-mark w-9 h-9" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="10" fill="#00f0a0" fill-opacity="0.15"/>
+          <path d="M10 24 L18 8 L26 24" stroke="#00f0a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="20" r="3" fill="#00f0a0"/>
+          <path d="M13 20 H23" stroke="#00f0a0" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span class="font-bold text-lg tracking-tight">Callout</span>
       </div>
-
-      <nav class="hidden md:flex items-center gap-6 text-sm text-muted">
-        <button onclick="showTab('feed')" class="tab-btn tab-active hover:text-white transition">Feed</button>
-        <button onclick="showTab('leaderboard')" class="tab-btn hover:text-white transition">Leaderboard</button>
-        <button onclick="showTab('trending')" class="tab-btn hover:text-white transition">Trending</button>
-      </nav>
-
       <div class="flex items-center gap-3">
-        <button id="walletBtn" onclick="toggleWallet()" class="px-4 py-2 rounded-xl bg-accent text-bg font-semibold text-sm hover:bg-accent/90 transition">
-          Connect Wallet
-        </button>
+        <a href="/demo.html" class="hidden sm:inline text-sm text-muted hover:text-white transition">Live Demo</a>
+        <a href="/demo.html" class="btn-shine px-4 py-2 rounded-xl bg-accent text-bg text-sm font-semibold hover:bg-accent/90 transition">
+          Try Demo
+        </a>
       </div>
     </div>
-  </header>
+  </nav>
 
-  <main class="max-w-7xl mx-auto px-4 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+  <section class="hero-bg pt-32 pb-20 px-4 relative z-10">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="live-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/25 text-accent text-xs font-medium mb-6 fade-up">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+        Live demo available now
+      </div>
 
-    <!-- Left sidebar (desktop) -->
-    <aside class="hidden lg:block lg:col-span-3 space-y-4">
-      <div class="bg-card border border-border rounded-2xl p-4">
-        <h3 class="text-xs font-semibold text-muted uppercase tracking-wider mb-3">Your Stats</h3>
-        <div id="userStats" class="space-y-3 text-sm">
-          <div class="flex justify-between"><span class="text-muted">Connected</span><span class="text-muted">—</span></div>
-          <div class="flex justify-between"><span class="text-muted">Open Positions</span><span id="statPositions">0</span></div>
-          <div class="flex justify-between"><span class="text-muted">Callouts</span><span id="statCallouts">0</span></div>
-          <div class="flex justify-between"><span class="text-muted">Win Rate</span><span id="statWinRate">—</span></div>
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6 fade-up fade-up-delay-1">
+        Memecoin callouts<br>
+        <span class="gradient-text">with real positions</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-muted max-w-2xl mx-auto mb-10 leading-relaxed fade-up fade-up-delay-2">
+        Post callouts linked to actual on-chain positions. Track live & realized PnL.
+        Follow top callers across pump.fun, fomo, X Layer & BNB.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-up fade-up-delay-3">
+        <a href="/demo.html" class="btn-shine w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent text-bg font-bold text-base hover:bg-accent/90 transition glow-strong">
+          Open Live Demo →
+        </a>
+        <a href="#features" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/5 border border-border text-sm font-medium hover:bg-white/10 hover:border-accent/30 transition">
+          See Features
+        </a>
+      </div>
+
+      <div class="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-muted">
+        <span class="flex items-center gap-2"><span class="text-accent">●</span> pump.fun</span>
+        <span class="flex items-center gap-2"><span class="text-accent">●</span> fomo</span>
+        <span class="flex items-center gap-2"><span class="text-accent">●</span> X Layer</span>
+        <span class="flex items-center gap-2"><span class="text-accent">●</span> four.meme</span>
+        <span class="flex items-center gap-2"><span class="text-accent">●</span> Flap.sh</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-20 px-4 border-t border-border relative z-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-card border border-border rounded-2xl p-8 feature-card">
+          <h3 class="text-accent2 text-sm font-semibold uppercase tracking-wider mb-3">The problem</h3>
+          <h2 class="text-2xl font-bold mb-4">Most callouts are just words</h2>
+          <p class="text-muted leading-relaxed">
+            Anyone can tweet “aped $XYZ”. No proof of entry, no position size, no live PnL.
+            Hard to know who is actually good and who is just farming engagement.
+          </p>
+        </div>
+        <div class="bg-card border border-accent/30 rounded-2xl p-8 glow feature-card">
+          <h3 class="text-accent text-sm font-semibold uppercase tracking-wider mb-3">The solution</h3>
+          <h2 class="text-2xl font-bold mb-4">Every call is linked to a real position</h2>
+          <p class="text-muted leading-relaxed">
+            Connect your wallet. Link the actual position when you post. Live unrealized PnL while open,
+            realized PnL after exit. Others can follow and track performance.
+          </p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="bg-card border border-border rounded-2xl p-4">
-        <h3 class="text-xs font-semibold text-muted uppercase tracking-wider mb-3">Quick Actions</h3>
-        <button onclick="openNewCallout()" class="w-full py-2.5 rounded-xl bg-accent/10 border border-accent/30 text-accent text-sm font-medium hover:bg-accent/20 transition mb-2">
-          + New Callout
-        </button>
-        <button class="w-full py-2.5 rounded-xl bg-white/5 border border-border text-sm text-muted hover:text-white transition">
-          Link Position
-        </button>
+  <section id="features" class="py-20 px-4 relative z-10">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">Built for serious callers</h2>
+        <p class="text-muted text-lg max-w-xl mx-auto">Everything you need to post, prove, and track memecoin calls.</p>
       </div>
 
-      <div class="bg-card border border-border rounded-2xl p-4">
-        <h3 class="text-xs font-semibold text-muted uppercase tracking-wider mb-3">Supported</h3>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-border">pump.fun</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-border">fomo</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-border">X Layer</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-border">four.meme</span>
-          <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-border">Flap.sh</span>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">🔗</div>
+          <h3 class="font-semibold text-lg mb-2">Linked Positions</h3>
+          <p class="text-sm text-muted leading-relaxed">Attach real on-chain positions from supported launchpads. Click through to the original coin page.</p>
+        </div>
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">📈</div>
+          <h3 class="font-semibold text-lg mb-2">Live + Realized PnL</h3>
+          <p class="text-sm text-muted leading-relaxed">Unrealized PnL updates while the position is open. Realized PnL locked when you exit.</p>
+        </div>
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">🏆</div>
+          <h3 class="font-semibold text-lg mb-2">Leaderboards</h3>
+          <p class="text-sm text-muted leading-relaxed">Rank by win rate, total realized PnL, consistency. Find who actually performs.</p>
+        </div>
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">👥</div>
+          <h3 class="font-semibold text-lg mb-2">Social Feed</h3>
+          <p class="text-sm text-muted leading-relaxed">Follow callers, react, comment. Build a feed of people whose calls you trust.</p>
+        </div>
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">🌐</div>
+          <h3 class="font-semibold text-lg mb-2">Multi-Launchpad</h3>
+          <p class="text-sm text-muted leading-relaxed">Solana first (pump.fun + fomo). X Layer and BNB (four.meme, Flap.sh) supported from day one.</p>
+        </div>
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">⚡</div>
+          <h3 class="font-semibold text-lg mb-2">Wallet Connect</h3>
+          <p class="text-sm text-muted leading-relaxed">Read-only position tracking. No custody. Just connect and start linking calls.</p>
         </div>
       </div>
-    </aside>
+    </div>
+  </section>
 
-    <!-- Main Feed -->
-    <section class="lg:col-span-6 space-y-4" id="mainContent">
-      <!-- Tabs mobile -->
-      <div class="flex gap-4 border-b border-border pb-2 md:hidden">
-        <button onclick="showTab('feed')" class="tab-btn tab-active text-sm font-medium">Feed</button>
-        <button onclick="showTab('leaderboard')" class="tab-btn text-sm font-medium text-muted">Leaderboard</button>
-        <button onclick="showTab('trending')" class="tab-btn text-sm font-medium text-muted">Trending</button>
-      </div>
-
-      <!-- New Callout (hidden by default) -->
-      <div id="newCalloutBox" class="hidden bg-card border border-accent/40 rounded-2xl p-4 glow">
-        <textarea id="calloutText" rows="3" placeholder="What's your call? (e.g. $PEPE looking strong, buying more...)" class="w-full bg-transparent text-sm outline-none resize-none placeholder:text-muted"></textarea>
-        <div class="flex items-center justify-between mt-3 pt-3 border-t border-border">
-          <button onclick="simulateLinkPosition()" class="text-xs text-accent hover:underline">+ Link Position</button>
-          <div class="flex gap-2">
-            <button onclick="closeNewCallout()" class="px-3 py-1.5 text-xs text-muted hover:text-white">Cancel</button>
-            <button onclick="postCallout()" class="px-4 py-1.5 rounded-lg bg-accent text-bg text-xs font-semibold">Post</button>
+  <section class="py-20 px-4 border-t border-border relative z-10">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12">How it works</h2>
+      <div class="space-y-6">
+        <div class="flex gap-5 feature-card bg-card/50 border border-border rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">1</div>
+          <div>
+            <h3 class="font-semibold text-lg">Connect wallet</h3>
+            <p class="text-muted text-sm mt-1">Solana + EVM wallets supported. We only read positions.</p>
           </div>
         </div>
-        <div id="linkedPreview" class="hidden mt-3 p-3 rounded-xl bg-black/40 border border-border text-xs"></div>
-      </div>
-
-      <!-- Feed -->
-      <div id="feedView" class="space-y-4">
-        <!-- Callouts injected here -->
-      </div>
-
-      <!-- Leaderboard View -->
-      <div id="leaderboardView" class="hidden space-y-3">
-        <div class="bg-card border border-border rounded-2xl overflow-hidden">
-          <div class="px-4 py-3 border-b border-border flex items-center justify-between">
-            <h2 class="font-semibold">Top Callers (7D)</h2>
-            <span class="text-xs text-muted">Realized PnL</span>
-          </div>
-          <div id="leaderboardList" class="divide-y divide-border"></div>
-        </div>
-      </div>
-
-      <!-- Trending View -->
-      <div id="trendingView" class="hidden space-y-3">
-        <div class="bg-card border border-border rounded-2xl p-4">
-          <h2 class="font-semibold mb-4">Trending Tokens on Callout</h2>
-          <div id="trendingList" class="space-y-3"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Right sidebar -->
-    <aside class="hidden lg:block lg:col-span-3 space-y-4">
-      <div class="bg-card border border-border rounded-2xl p-4">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="w-2 h-2 rounded-full bg-accent live-dot"></span>
-          <h3 class="text-xs font-semibold text-muted uppercase tracking-wider mb-3">Live Activity</h3>
-        </div>
-        <div id="liveFeed" class="space-y-3 text-xs max-h-64 overflow-y-auto scrollbar-hide"></div>
-      </div>
-
-      <div class="bg-card border border-border rounded-2xl p-4">
-        <h3 class="text-xs font-semibold text-muted uppercase tracking-wider mb-3">How it works</h3>
-        <ol class="text-xs text-muted space-y-2 list-decimal list-inside">
-          <li>Connect wallet</li>
-          <li>Link an open position</li>
-          <li>Post your callout</li>
-          <li>PnL tracks live until exit</li>
-          <li>Others can follow & track you</li>
-        </ol>
-      </div>
-
-      <div class="bg-gradient-to-br from-accent/10 to-transparent border border-accent/20 rounded-2xl p-4">
-        <p class="text-xs text-accent font-medium mb-1">Demo Mode</p>
-        <p class="text-[11px] text-muted leading-relaxed">This is a frontend demo. All data is simulated. Real version will read live positions from Solana, X Layer & BNB launchpads.</p>
-      </div>
-    </aside>
-  </main>
-
-  <!-- Toast -->
-  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 px-5 py-3 rounded-xl bg-card border border-border text-sm font-medium opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
-
-  <script>
-    // ========== MOCK DATA ==========
-    const users = [
-      { id: 1, name: "degenape", handle: "@degenape", avatar: "🦍", winRate: 68, pnl7d: 142.5 },
-      { id: 2, name: "solqueen", handle: "@solqueen", avatar: "👑", winRate: 74, pnl7d: 89.2 },
-      { id: 3, name: "pumpking", handle: "@pumpking", avatar: "👑", winRate: 61, pnl7d: 210.8 },
-      { id: 4, name: "basedchad", handle: "@basedchad", avatar: "😎", winRate: 55, pnl7d: 45.1 },
-      { id: 5, name: "moonshot", handle: "@moonshot", avatar: "🚀", winRate: 70, pnl7d: 176.3 },
-    ];
-
-    let callouts = [
-      {
-        id: 1,
-        userId: 1,
-        text: "Just aped $BONK again. Chart looking clean, volume building. This one's going to $0.001 easy.",
-        token: { symbol: "BONK", name: "Bonk", chain: "Solana", launchpad: "pump.fun", url: "https://pump.fun" },
-        entry: 0.0000184,
-        size: 12500000,
-        current: 0.0000241,
-        timestamp: Date.now() - 1000 * 60 * 12,
-        status: "open",
-        likes: 47,
-        comments: 12,
-        isLiked: false
-      },
-      {
-        id: 2,
-        userId: 2,
-        text: "Early on this X Layer gem. Liquidity just got added. Low MC, high conviction.",
-        token: { symbol: "XPEPE", name: "X Pepe", chain: "X Layer", launchpad: "Ignix", url: "#" },
-        entry: 0.00042,
-        size: 85000,
-        current: 0.00068,
-        timestamp: Date.now() - 1000 * 60 * 45,
-        status: "open",
-        likes: 31,
-        comments: 8,
-        isLiked: false
-      },
-      {
-        id: 3,
-        userId: 3,
-        text: "Took profits on $WIF. 3.2x from entry. Next bag loading...",
-        token: { symbol: "WIF", name: "dogwifhat", chain: "Solana", launchpad: "pump.fun", url: "https://pump.fun" },
-        entry: 1.82,
-        size: 420,
-        current: 5.84,
-        timestamp: Date.now() - 1000 * 60 * 90,
-        status: "closed",
-        realizedPnl: 1688.4,
-        likes: 89,
-        comments: 23,
-        isLiked: true
-      },
-      {
-        id: 4,
-        userId: 5,
-        text: "four.meme launch looking spicy. Dev is doxxed-ish. Watching closely.",
-        token: { symbol: "BNBCAT", name: "BNB Cat", chain: "BNB", launchpad: "four.meme", url: "#" },
-        entry: 0.0000088,
-        size: 2100000,
-        current: 0.0000071,
-        timestamp: Date.now() - 1000 * 60 * 25,
-        status: "open",
-        likes: 19,
-        comments: 5,
-        isLiked: false
-      },
-      {
-        id: 5,
-        userId: 4,
-        text: "Fomo app showing heavy buys on this one. Following the smart money.",
-        token: { symbol: "FOMOGOD", name: "Fomo God", chain: "Solana", launchpad: "fomo", url: "#" },
-        entry: 0.00031,
-        size: 45000,
-        current: 0.000295,
-        timestamp: Date.now() - 1000 * 60 * 8,
-        status: "open",
-        likes: 14,
-        comments: 3,
-        isLiked: false
-      }
-    ];
-
-    let connected = false;
-    let linkedPosition = null;
-    let nextId = 6;
-
-    // ========== HELPERS ==========
-    function formatPnl(entry, current, size, status, realized) {
-      if (status === "closed" && realized !== undefined) {
-        const pct = ((realized / (entry * size)) * 100).toFixed(1);
-        return { value: realized, pct, isUp: realized >= 0 };
-      }
-      const pnl = (current - entry) * size;
-      const pct = ((current - entry) / entry * 100).toFixed(1);
-      return { value: pnl, pct, isUp: pnl >= 0 };
-    }
-
-    function formatNumber(n) {
-      if (Math.abs(n) >= 1000) return (n / 1000).toFixed(1) + "k";
-      if (Math.abs(n) < 0.01) return n.toFixed(6);
-      return n.toFixed(2);
-    }
-
-    function timeAgo(ts) {
-      const s = Math.floor((Date.now() - ts) / 1000);
-      if (s < 60) return s + "s";
-      if (s < 3600) return Math.floor(s / 60) + "m";
-      return Math.floor(s / 3600) + "h";
-    }
-
-    function toast(msg) {
-      const el = document.getElementById("toast");
-      el.textContent = msg;
-      el.style.opacity = "1";
-      setTimeout(() => el.style.opacity = "0", 2500);
-    }
-
-    // ========== RENDER ==========
-    function renderFeed() {
-      const container = document.getElementById("feedView");
-      container.innerHTML = callouts.map(c => {
-        const user = users.find(u => u.id === c.userId);
-        const pnl = formatPnl(c.entry, c.current, c.size, c.status, c.realizedPnl);
-        const pnlClass = pnl.isUp ? "pnl-up" : "pnl-down";
-        const glowClass = pnl.isUp ? "glow" : "glow-red";
-
-        return `
-        <article class="bg-card border border-border rounded-2xl p-4 hover:border-white/10 transition">
-          <div class="flex items-start gap-3">
-            <div class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-xl flex-shrink-0">${user.avatar}</div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-2 text-sm">
-                <span class="font-semibold">${user.name}</span>
-                <span class="text-muted">${user.handle}</span>
-                <span class="text-muted">·</span>
-                <span class="text-muted text-xs">${timeAgo(c.timestamp)}</span>
-                ${c.status === "closed" ? '<span class="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-white/5 text-muted">CLOSED</span>' : '<span class="ml-auto text-[10px] px-2 py-0.5 rounded-full bg-accent/10 text-accent flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-accent live-dot"></span>LIVE</span>'}
-              </div>
-              <p class="mt-1.5 text-sm leading-relaxed">${c.text}</p>
-
-              <!-- Linked Position Card -->
-              <a href="${c.token.url}" target="_blank" class="mt-3 block p-3 rounded-xl border border-border token-badge hover:border-accent/40 transition group">
-                <div class="flex items-center justify-between">
-                  <div class="flex items-center gap-2">
-                    <div class="w-8 h-8 rounded-lg bg-black/40 flex items-center justify-center text-xs font-bold">${c.token.symbol.slice(0,2)}</div>
-                    <div>
-                      <div class="text-sm font-semibold group-hover:text-accent transition">$${c.token.symbol}</div>
-                      <div class="text-[10px] text-muted">${c.token.chain} · ${c.token.launchpad}</div>
-                    </div>
-                  </div>
-                  <div class="text-right">
-                    <div class="text-sm font-mono font-semibold ${pnlClass}">
-                      ${pnl.isUp ? "+" : ""}${formatNumber(pnl.value)} <span class="text-xs">(${pnl.isUp ? "+" : ""}${pnl.pct}%)</span>
-                    </div>
-                    <div class="text-[10px] text-muted">${c.status === "open" ? "Unrealized" : "Realized"}</div>
-                  </div>
-                </div>
-                <div class="mt-2 flex gap-4 text-[10px] text-muted">
-                  <span>Entry: $${c.entry < 0.01 ? c.entry.toFixed(6) : c.entry.toFixed(4)}</span>
-                  <span>Size: ${formatNumber(c.size)}</span>
-                  <span class="ml-auto text-accent opacity-0 group-hover:opacity-100 transition">View on ${c.token.launchpad} →</span>
-                </div>
-              </a>
-
-              <div class="mt-3 flex items-center gap-4 text-xs text-muted">
-                <button onclick="toggleLike(${c.id})" class="flex items-center gap-1.5 hover:text-accent transition ${c.isLiked ? 'text-accent' : ''}">
-                  <span>${c.isLiked ? '♥' : '♡'}</span> ${c.likes}
-                </button>
-                <button class="flex items-center gap-1.5 hover:text-white transition">
-                  <span>💬</span> ${c.comments}
-                </button>
-                <button class="flex items-center gap-1.5 hover:text-white transition ml-auto">
-                  Follow
-                </button>
-              </div>
-            </div>
-          </div>
-        </article>`;
-      }).join("");
-    }
-
-    function renderLeaderboard() {
-      const sorted = [...users].sort((a,b) => b.pnl7d - a.pnl7d);
-      document.getElementById("leaderboardList").innerHTML = sorted.map((u, i) => `
-        <div class="px-4 py-3 flex items-center gap-3 hover:bg-white/[0.02]">
-          <span class="text-sm font-mono text-muted w-5">${i+1}</span>
-          <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center">${u.avatar}</div>
-          <div class="flex-1">
-            <div class="text-sm font-medium">${u.name}</div>
-            <div class="text-[10px] text-muted">${u.winRate}% win rate</div>
-          </div>
-          <div class="text-right">
-            <div class="text-sm font-mono pnl-up">+${u.pnl7d.toFixed(1)} SOL</div>
-            <div class="text-[10px] text-muted">7D</div>
+        <div class="flex gap-5 feature-card bg-card/50 border border-border rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">2</div>
+          <div>
+            <h3 class="font-semibold text-lg">Link a position</h3>
+            <p class="text-muted text-sm mt-1">Select an open (or recently closed) position from your watched wallets.</p>
           </div>
         </div>
-      `).join("");
-    }
-
-    function renderTrending() {
-      const tokens = [
-        { symbol: "BONK", calls: 128, avgPnl: 42.3 },
-        { symbol: "WIF", calls: 97, avgPnl: 68.1 },
-        { symbol: "XPEPE", calls: 54, avgPnl: 31.5 },
-        { symbol: "BNBCAT", calls: 41, avgPnl: -12.4 },
-        { symbol: "FOMOGOD", calls: 33, avgPnl: 19.8 },
-      ];
-      document.getElementById("trendingList").innerHTML = tokens.map(t => `
-        <div class="flex items-center justify-between py-2">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 rounded-lg bg-white/5 flex items-center justify-center text-xs font-bold">$${t.symbol.slice(0,2)}</div>
-            <div>
-              <div class="text-sm font-medium">$${t.symbol}</div>
-              <div class="text-[10px] text-muted">${t.calls} callouts</div>
-            </div>
-          </div>
-          <div class="text-sm font-mono ${t.avgPnl >= 0 ? 'pnl-up' : 'pnl-down'}">
-            ${t.avgPnl >= 0 ? '+' : ''}${t.avgPnl}%
+        <div class="flex gap-5 feature-card bg-card/50 border border-border rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">3</div>
+          <div>
+            <h3 class="font-semibold text-lg">Post your callout</h3>
+            <p class="text-muted text-sm mt-1">Write the thesis. The linked position + live PnL sits right under it.</p>
           </div>
         </div>
-      `).join("");
-    }
-
-    function renderLiveFeed() {
-      const events = [
-        { user: "degenape", action: "posted a callout on $BONK", time: "12s" },
-        { user: "solqueen", action: "linked position +31%", time: "45s" },
-        { user: "pumpking", action: "closed $WIF for +3.2x", time: "2m" },
-        { user: "moonshot", action: "followed by 14 users", time: "5m" },
-        { user: "basedchad", action: "new callout on $BNBCAT", time: "8m" },
-      ];
-      document.getElementById("liveFeed").innerHTML = events.map(e => `
-        <div class="flex gap-2">
-          <span class="text-muted">${e.time}</span>
-          <span><span class="text-white font-medium">${e.user}</span> ${e.action}</span>
+        <div class="flex gap-5 feature-card bg-card/50 border border-border rounded-2xl p-5">
+          <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">4</div>
+          <div>
+            <h3 class="font-semibold text-lg">Track & get followed</h3>
+            <p class="text-muted text-sm mt-1">PnL updates live. Others can follow you and watch your performance.</p>
+          </div>
         </div>
-      `).join("");
-    }
+      </div>
+    </div>
+  </section>
 
-    // ========== ACTIONS ==========
-    function showTab(tab) {
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("tab-active", "text-white"));
-      document.querySelectorAll(".tab-btn").forEach(b => {
-        if (b.textContent.toLowerCase().includes(tab === "feed" ? "feed" : tab)) {
-          b.classList.add("tab-active");
-        } else {
-          b.classList.add("text-muted");
-        }
-      });
+  <section class="py-24 px-4 relative z-10">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="bg-gradient-to-b from-accent/10 to-transparent border border-accent/25 rounded-3xl p-10 sm:p-14 glow">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">See it in action</h2>
+        <p class="text-muted text-lg mb-8 max-w-md mx-auto">
+          The interactive demo is live. Post mock callouts, link positions, and watch PnL move.
+        </p>
+        <a href="/demo.html" class="btn-shine inline-flex px-10 py-4 rounded-xl bg-accent text-bg font-bold text-lg hover:bg-accent/90 transition glow-strong">
+          Launch Demo
+        </a>
+        <p class="text-xs text-muted mt-6">Frontend demo · Real product coming soon</p>
+      </div>
+    </div>
+  </section>
 
-      document.getElementById("feedView").classList.toggle("hidden", tab !== "feed");
-      document.getElementById("leaderboardView").classList.toggle("hidden", tab !== "leaderboard");
-      document.getElementById("trendingView").classList.toggle("hidden", tab !== "trending");
+  <footer class="border-t border-border py-10 px-4 relative z-10">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="#00f0a0" fill-opacity="0.15"/>
+          <path d="M10 24 L18 8 L26 24" stroke="#00f0a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="20" r="3" fill="#00f0a0"/>
+        </svg>
+        <span class="font-semibold">Callout</span>
+      </div>
+      <p class="text-sm text-muted">Memecoin callouts with linked positions & live PnL</p>
+      <a href="https://github.com/nutzbee/callout-demo" class="text-sm text-muted hover:text-white transition">GitHub</a>
+    </div>
+  </footer>
 
-      if (tab === "leaderboard") renderLeaderboard();
-      if (tab === "trending") renderTrending();
-    }
-
-    function toggleWallet() {
-      connected = !connected;
-      const btn = document.getElementById("walletBtn");
-      if (connected) {
-        btn.textContent = "7xK9...mP2q";
-        btn.classList.remove("bg-accent", "text-bg");
-        btn.classList.add("bg-white/10", "text-white", "border", "border-border");
-        document.getElementById("statPositions").textContent = "3";
-        document.getElementById("statCallouts").textContent = "7";
-        document.getElementById("statWinRate").textContent = "62%";
-        toast("Wallet connected (demo)");
-      } else {
-        btn.textContent = "Connect Wallet";
-        btn.classList.add("bg-accent", "text-bg");
-        btn.classList.remove("bg-white/10", "text-white", "border", "border-border");
-        document.getElementById("statPositions").textContent = "0";
-        document.getElementById("statCallouts").textContent = "0";
-        document.getElementById("statWinRate").textContent = "—";
-        toast("Wallet disconnected");
-      }
-    }
-
-    function openNewCallout() {
-      if (!connected) {
-        toast("Connect wallet first");
-        return;
-      }
-      document.getElementById("newCalloutBox").classList.remove("hidden");
-      document.getElementById("calloutText").focus();
-    }
-
-    function closeNewCallout() {
-      document.getElementById("newCalloutBox").classList.add("hidden");
-      document.getElementById("calloutText").value = "";
-      document.getElementById("linkedPreview").classList.add("hidden");
-      linkedPosition = null;
-    }
-
-    function simulateLinkPosition() {
-      linkedPosition = {
-        symbol: "DEMO",
-        name: "Demo Token",
-        chain: "Solana",
-        launchpad: "pump.fun",
-        entry: 0.000045,
-        size: 500000,
-        current: 0.000052
-      };
-      const preview = document.getElementById("linkedPreview");
-      preview.classList.remove("hidden");
-      preview.innerHTML = `
-        <div class="flex justify-between items-center">
-          <span>Linked: <strong>$${linkedPosition.symbol}</strong> · ${linkedPosition.launchpad}</span>
-          <span class="pnl-up font-mono">+15.6%</span>
-        </div>
-        <div class="text-muted mt-1">Entry $${linkedPosition.entry} · Size ${formatNumber(linkedPosition.size)}</div>
-      `;
-      toast("Position linked (simulated)");
-    }
-
-    function postCallout() {
-      const text = document.getElementById("calloutText").value.trim();
-      if (!text) {
-        toast("Write something first");
-        return;
-      }
-      const newCallout = {
-        id: nextId++,
-        userId: 1,
-        text: text,
-        token: linkedPosition ? {
-          symbol: linkedPosition.symbol,
-          name: linkedPosition.name,
-          chain: linkedPosition.chain,
-          launchpad: linkedPosition.launchpad,
-          url: "#"
-        } : {
-          symbol: "??? ",
-          name: "No position",
-          chain: "—",
-          launchpad: "—",
-          url: "#"
-        },
-        entry: linkedPosition ? linkedPosition.entry : 0,
-        size: linkedPosition ? linkedPosition.size : 0,
-        current: linkedPosition ? linkedPosition.current : 0,
-        timestamp: Date.now(),
-        status: linkedPosition ? "open" : "open",
-        likes: 0,
-        comments: 0,
-        isLiked: false
-      };
-      callouts.unshift(newCallout);
-      renderFeed();
-      closeNewCallout();
-      toast("Callout posted!");
-      document.getElementById("statCallouts").textContent = parseInt(document.getElementById("statCallouts").textContent) + 1;
-    }
-
-    function toggleLike(id) {
-      const c = callouts.find(x => x.id === id);
-      if (!c) return;
-      c.isLiked = !c.isLiked;
-      c.likes += c.isLiked ? 1 : -1;
-      renderFeed();
-    }
-
-    // Simulate live price movement
-    setInterval(() => {
-      callouts.forEach(c => {
-        if (c.status === "open") {
-          const change = (Math.random() - 0.48) * 0.03; // slight upward bias
-          c.current = Math.max(c.current * (1 + change), c.entry * 0.1);
-        }
-      });
-      if (document.getElementById("feedView").classList.contains("hidden") === false) {
-        renderFeed();
-      }
-    }, 2800);
-
-    // Init
-    renderFeed();
-    renderLiveFeed();
-  </script>
 </body>
 </html>
