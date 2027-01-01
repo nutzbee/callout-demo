@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Callout — Memecoin Callouts with Live PnL</title>
+  <meta name="description" content="The social platform for memecoin callouts. Link real positions from pump.fun, fomo, X Layer & BNB. Track live PnL. Follow top callers." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#07070c',
+            card: '#0f0f17',
+            border: '#1c1c2a',
+            accent: '#00f0a0',
+            accent2: '#ff3d71',
+            muted: '#8b8b9e',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    body { background: #07070c; }
+    .glow { box-shadow: 0 0 40px rgba(0, 240, 160, 0.12); }
+    .glow-strong { box-shadow: 0 0 60px rgba(0, 240, 160, 0.2); }
+    .gradient-text {
+      background: linear-gradient(135deg, #00f0a0 0%, #00d4ff 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-bg {
+      background:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 240, 160, 0.15), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 50%, rgba(0, 180, 255, 0.08), transparent);
+    }
+    .feature-card:hover { border-color: rgba(0, 240, 160, 0.35); transform: translateY(-2px); }
+    .feature-card { transition: all 0.2s ease; }
+  </style>
+</head>
+<body class="text-white font-sans antialiased">
+
+  <!-- Nav -->
+  <nav class="fixed top-0 inset-x-0 z-50 border-b border-border/60 bg-bg/80 backdrop-blur-xl">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center glow">
+          <span class="text-accent font-bold text-base">C</span>
+        </div>
+        <span class="font-bold text-lg tracking-tight">Callout</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://callout-demo.memecallout.workers.dev/" class="hidden sm:inline text-sm text-muted hover:text-white transition">Live Demo</a>
+        <a href="https://callout-demo.memecallout.workers.dev/" class="px-4 py-2 rounded-xl bg-accent text-bg text-sm font-semibold hover:bg-accent/90 transition">
+          Try Demo
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-bg pt-32 pb-20 px-4">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/25 text-accent text-xs font-medium mb-6">
+        <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
+        Live demo available now
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
+        Memecoin callouts<br>
+        <span class="gradient-text">with real positions</span>
+      </h1>
+
+      <p class="text-lg sm:text-xl text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
+        Post callouts linked to actual on-chain positions. Track live & realized PnL.
+        Follow top callers across pump.fun, fomo, X Layer & BNB.
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="https://callout-demo.memecallout.workers.dev/" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent text-bg font-bold text-base hover:bg-accent/90 transition glow-strong">
+          Open Live Demo →
+        </a>
+        <a href="#features" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/5 border border-border text-sm font-medium hover:bg-white/10 transition">
+          See Features
+        </a>
+      </div>
+
+      <!-- Social proof / platforms -->
+      <div class="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-muted">
+        <span class="flex items-center gap-2"><span class="text-accent">●</span> pump.fun</span>
+        <span class="flex items-center gap-2"><span class="text-accent">●</span> fomo</span>
+        <span class="flex items-center gap-2"><span class="text-accent">●</span> X Layer</span>
+        <span class="flex items-center gap-2"><span class="text-accent">●</span> four.meme</span>
+        <span class="flex items-center gap-2"><span class="text-accent">●</span> Flap.sh</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem / Solution -->
+  <section class="py-20 px-4 border-t border-border">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="bg-card border border-border rounded-2xl p-8">
+          <h3 class="text-accent2 text-sm font-semibold uppercase tracking-wider mb-3">The problem</h3>
+          <h2 class="text-2xl font-bold mb-4">Most callouts are just words</h2>
+          <p class="text-muted leading-relaxed">
+            Anyone can tweet “aped $XYZ”. No proof of entry, no position size, no live PnL.
+            Hard to know who is actually good and who is just farming engagement.
+          </p>
+        </div>
+        <div class="bg-card border border-accent/30 rounded-2xl p-8 glow">
+          <h3 class="text-accent text-sm font-semibold uppercase tracking-wider mb-3">The solution</h3>
+          <h2 class="text-2xl font-bold mb-4">Every call is linked to a real position</h2>
+          <p class="text-muted leading-relaxed">
+            Connect your wallet. Link the actual position when you post. Live unrealized PnL while open,
+            realized PnL after exit. Others can follow and track performance.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-20 px-4">
+    <div class="max-w-5xl mx-auto">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">Built for serious callers</h2>
+        <p class="text-muted text-lg max-w-xl mx-auto">Everything you need to post, prove, and track memecoin calls.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">🔗</div>
+          <h3 class="font-semibold text-lg mb-2">Linked Positions</h3>
+          <p class="text-sm text-muted leading-relaxed">Attach real on-chain positions from supported launchpads. Click through to the original coin page.</p>
+        </div>
+
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">📈</div>
+          <h3 class="font-semibold text-lg mb-2">Live + Realized PnL</h3>
+          <p class="text-sm text-muted leading-relaxed">Unrealized PnL updates while the position is open. Realized PnL locked when you exit.</p>
+        </div>
+
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">🏆</div>
+          <h3 class="font-semibold text-lg mb-2">Leaderboards</h3>
+          <p class="text-sm text-muted leading-relaxed">Rank by win rate, total realized PnL, consistency. Find who actually performs.</p>
+        </div>
+
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">👥</div>
+          <h3 class="font-semibold text-lg mb-2">Social Feed</h3>
+          <p class="text-sm text-muted leading-relaxed">Follow callers, react, comment. Build a feed of people whose calls you trust.</p>
+        </div>
+
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">🌐</div>
+          <h3 class="font-semibold text-lg mb-2">Multi-Launchpad</h3>
+          <p class="text-sm text-muted leading-relaxed">Solana first (pump.fun + fomo). X Layer and BNB (four.meme, Flap.sh) supported from day one.</p>
+        </div>
+
+        <div class="feature-card bg-card border border-border rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-4 text-lg">⚡</div>
+          <h3 class="font-semibold text-lg mb-2">Wallet Connect</h3>
+          <p class="text-sm text-muted leading-relaxed">Read-only position tracking. No custody. Just connect and start linking calls.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="py-20 px-4 border-t border-border">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12">How it works</h2>
+      <div class="space-y-6">
+        <div class="flex gap-5">
+          <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">1</div>
+          <div>
+            <h3 class="font-semibold text-lg">Connect wallet</h3>
+            <p class="text-muted text-sm mt-1">Solana + EVM wallets supported. We only read positions.</p>
+          </div>
+        </div>
+        <div class="flex gap-5">
+          <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">2</div>
+          <div>
+            <h3 class="font-semibold text-lg">Link a position</h3>
+            <p class="text-muted text-sm mt-1">Select an open (or recently closed) position from your watched wallets.</p>
+          </div>
+        </div>
+        <div class="flex gap-5">
+          <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">3</div>
+          <div>
+            <h3 class="font-semibold text-lg">Post your callout</h3>
+            <p class="text-muted text-sm mt-1">Write the thesis. The linked position + live PnL sits right under it.</p>
+          </div>
+        </div>
+        <div class="flex gap-5">
+          <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">4</div>
+          <div>
+            <h3 class="font-semibold text-lg">Track & get followed</h3>
+            <p class="text-muted text-sm mt-1">PnL updates live. Others can follow you and watch your performance.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 px-4">
+    <div class="max-w-3xl mx-auto text-center">
+      <div class="bg-gradient-to-b from-accent/10 to-transparent border border-accent/25 rounded-3xl p-10 sm:p-14 glow">
+        <h2 class="text-3xl sm:text-4xl font-bold mb-4">See it in action</h2>
+        <p class="text-muted text-lg mb-8 max-w-md mx-auto">
+          The interactive demo is live. Post mock callouts, link positions, and watch PnL move.
+        </p>
+        <a href="https://callout-demo.memecallout.workers.dev/" class="inline-flex px-10 py-4 rounded-xl bg-accent text-bg font-bold text-lg hover:bg-accent/90 transition glow-strong">
+          Launch Demo
+        </a>
+        <p class="text-xs text-muted mt-6">Frontend demo · Real product coming soon</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-border py-10 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-accent/20 flex items-center justify-center">
+          <span class="text-accent font-bold text-sm">C</span>
+        </div>
+        <span class="font-semibold">Callout</span>
+      </div>
+      <p class="text-sm text-muted">Memecoin callouts with linked positions & live PnL</p>
+      <a href="https://github.com/nutzbee/callout-demo" class="text-sm text-muted hover:text-white transition">GitHub</a>
+    </div>
+  </footer>
+
+</body>
+</html>
