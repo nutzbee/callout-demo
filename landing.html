@@ -29,38 +29,130 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
-    body { background: #07070c; }
+    body { background: #07070c; overflow-x: hidden; }
     .glow { box-shadow: 0 0 40px rgba(0, 240, 160, 0.12); }
-    .glow-strong { box-shadow: 0 0 60px rgba(0, 240, 160, 0.2); }
+    .glow-strong { box-shadow: 0 0 60px rgba(0, 240, 160, 0.25); }
     .gradient-text {
-      background: linear-gradient(135deg, #00f0a0 0%, #00d4ff 100%);
+      background: linear-gradient(135deg, #00f0a0 0%, #00d4ff 50%, #00f0a0 100%);
+      background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
+      animation: shimmer 3s linear infinite;
+    }
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
     }
     .hero-bg {
       background:
-        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 240, 160, 0.15), transparent),
-        radial-gradient(ellipse 60% 40% at 80% 50%, rgba(0, 180, 255, 0.08), transparent);
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(0, 240, 160, 0.18), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 50%, rgba(0, 180, 255, 0.1), transparent);
     }
-    .feature-card:hover { border-color: rgba(0, 240, 160, 0.35); transform: translateY(-2px); }
-    .feature-card { transition: all 0.2s ease; }
+    .feature-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .feature-card:hover { border-color: rgba(0, 240, 160, 0.5); transform: translateY(-6px) scale(1.02); box-shadow: 0 20px 40px rgba(0, 240, 160, 0.15); }
+
+    /* Logo animation */
+    .logo-mark { animation: logoPulse 2.5s ease-in-out infinite; }
+    @keyframes logoPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 8px rgba(0,240,160,0.4)); }
+      50% { transform: scale(1.08); filter: drop-shadow(0 0 16px rgba(0,240,160,0.7)); }
+    }
+
+    /* Floating particles */
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #00f0a0;
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: floatUp 8s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 0.6; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+    }
+
+    /* Fade-in on scroll */
+    .fade-up { opacity: 0; transform: translateY(30px); animation: fadeUp 0.8s ease forwards; }
+    .fade-up-delay-1 { animation-delay: 0.1s; }
+    .fade-up-delay-2 { animation-delay: 0.2s; }
+    .fade-up-delay-3 { animation-delay: 0.3s; }
+    @keyframes fadeUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Button shine */
+    .btn-shine {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shine::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 40%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transform: skewX(-20deg);
+      animation: shine 3s ease-in-out infinite;
+    }
+    @keyframes shine {
+      0% { left: -60%; }
+      20%, 100% { left: 120%; }
+    }
+
+    /* Live badge pulse ring */
+    .live-badge { position: relative; }
+    .live-badge::before {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: 9999px;
+      border: 1px solid rgba(0,240,160,0.4);
+      animation: ringPulse 2s ease-out infinite;
+    }
+    @keyframes ringPulse {
+      0% { transform: scale(0.95); opacity: 1; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+
+    /* Number counter style */
+    .stat-number { font-variant-numeric: tabular-nums; }
   </style>
 </head>
-<body class="text-white font-sans antialiased">
+<body class="text-white font-sans antialiased relative">
+
+  <!-- Floating particles -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="particle" style="left:10%; animation-delay:0s; animation-duration:7s;"></div>
+    <div class="particle" style="left:25%; animation-delay:2s; animation-duration:9s;"></div>
+    <div class="particle" style="left:45%; animation-delay:1s; animation-duration:8s;"></div>
+    <div class="particle" style="left:65%; animation-delay:3.5s; animation-duration:10s;"></div>
+    <div class="particle" style="left:80%; animation-delay:0.5s; animation-duration:7.5s;"></div>
+    <div class="particle" style="left:92%; animation-delay:4s; animation-duration:11s;"></div>
+  </div>
 
   <!-- Nav -->
   <nav class="fixed top-0 inset-x-0 z-50 border-b border-border/60 bg-bg/80 backdrop-blur-xl">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center glow">
-          <span class="text-accent font-bold text-base">C</span>
-        </div>
+        <!-- Custom Logo -->
+        <svg class="logo-mark w-9 h-9" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect width="36" height="36" rx="10" fill="#00f0a0" fill-opacity="0.15"/>
+          <path d="M10 24 L18 8 L26 24" stroke="#00f0a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="20" r="3" fill="#00f0a0"/>
+          <path d="M13 20 H23" stroke="#00f0a0" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
         <span class="font-bold text-lg tracking-tight">Callout</span>
       </div>
       <div class="flex items-center gap-3">
         <a href="https://callout-demo.memecallout.workers.dev/" class="hidden sm:inline text-sm text-muted hover:text-white transition">Live Demo</a>
-        <a href="https://callout-demo.memecallout.workers.dev/" class="px-4 py-2 rounded-xl bg-accent text-bg text-sm font-semibold hover:bg-accent/90 transition">
+        <a href="https://callout-demo.memecallout.workers.dev/" class="btn-shine px-4 py-2 rounded-xl bg-accent text-bg text-sm font-semibold hover:bg-accent/90 transition">
           Try Demo
         </a>
       </div>
@@ -68,33 +160,33 @@
   </nav>
 
   <!-- Hero -->
-  <section class="hero-bg pt-32 pb-20 px-4">
+  <section class="hero-bg pt-32 pb-20 px-4 relative z-10">
     <div class="max-w-4xl mx-auto text-center">
-      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/25 text-accent text-xs font-medium mb-6">
+      <div class="live-badge inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/10 border border-accent/25 text-accent text-xs font-medium mb-6 fade-up">
         <span class="w-1.5 h-1.5 rounded-full bg-accent animate-pulse"></span>
         Live demo available now
       </div>
 
-      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6">
+      <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] mb-6 fade-up fade-up-delay-1">
         Memecoin callouts<br>
         <span class="gradient-text">with real positions</span>
       </h1>
 
-      <p class="text-lg sm:text-xl text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
+      <p class="text-lg sm:text-xl text-muted max-w-2xl mx-auto mb-10 leading-relaxed fade-up fade-up-delay-2">
         Post callouts linked to actual on-chain positions. Track live & realized PnL.
         Follow top callers across pump.fun, fomo, X Layer & BNB.
       </p>
 
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="https://callout-demo.memecallout.workers.dev/" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent text-bg font-bold text-base hover:bg-accent/90 transition glow-strong">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 fade-up fade-up-delay-3">
+        <a href="https://callout-demo.memecallout.workers.dev/" class="btn-shine w-full sm:w-auto px-8 py-3.5 rounded-xl bg-accent text-bg font-bold text-base hover:bg-accent/90 transition glow-strong">
           Open Live Demo →
         </a>
-        <a href="#features" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/5 border border-border text-sm font-medium hover:bg-white/10 transition">
+        <a href="#features" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white/5 border border-border text-sm font-medium hover:bg-white/10 hover:border-accent/30 transition">
           See Features
         </a>
       </div>
 
-      <!-- Social proof / platforms -->
+      <!-- Platforms -->
       <div class="mt-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-sm text-muted">
         <span class="flex items-center gap-2"><span class="text-accent">●</span> pump.fun</span>
         <span class="flex items-center gap-2"><span class="text-accent">●</span> fomo</span>
@@ -106,10 +198,10 @@
   </section>
 
   <!-- Problem / Solution -->
-  <section class="py-20 px-4 border-t border-border">
+  <section class="py-20 px-4 border-t border-border relative z-10">
     <div class="max-w-5xl mx-auto">
       <div class="grid md:grid-cols-2 gap-8">
-        <div class="bg-card border border-border rounded-2xl p-8">
+        <div class="bg-card border border-border rounded-2xl p-8 feature-card">
           <h3 class="text-accent2 text-sm font-semibold uppercase tracking-wider mb-3">The problem</h3>
           <h2 class="text-2xl font-bold mb-4">Most callouts are just words</h2>
           <p class="text-muted leading-relaxed">
@@ -117,7 +209,7 @@
             Hard to know who is actually good and who is just farming engagement.
           </p>
         </div>
-        <div class="bg-card border border-accent/30 rounded-2xl p-8 glow">
+        <div class="bg-card border border-accent/30 rounded-2xl p-8 glow feature-card">
           <h3 class="text-accent text-sm font-semibold uppercase tracking-wider mb-3">The solution</h3>
           <h2 class="text-2xl font-bold mb-4">Every call is linked to a real position</h2>
           <p class="text-muted leading-relaxed">
@@ -130,7 +222,7 @@
   </section>
 
   <!-- Features -->
-  <section id="features" class="py-20 px-4">
+  <section id="features" class="py-20 px-4 relative z-10">
     <div class="max-w-5xl mx-auto">
       <div class="text-center mb-14">
         <h2 class="text-3xl sm:text-4xl font-bold mb-4">Built for serious callers</h2>
@@ -178,32 +270,32 @@
   </section>
 
   <!-- How it works -->
-  <section class="py-20 px-4 border-t border-border">
+  <section class="py-20 px-4 border-t border-border relative z-10">
     <div class="max-w-3xl mx-auto">
       <h2 class="text-3xl font-bold text-center mb-12">How it works</h2>
       <div class="space-y-6">
-        <div class="flex gap-5">
+        <div class="flex gap-5 feature-card bg-card/50 border border-border rounded-2xl p-5">
           <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">1</div>
           <div>
             <h3 class="font-semibold text-lg">Connect wallet</h3>
             <p class="text-muted text-sm mt-1">Solana + EVM wallets supported. We only read positions.</p>
           </div>
         </div>
-        <div class="flex gap-5">
+        <div class="flex gap-5 feature-card bg-card/50 border border-border rounded-2xl p-5">
           <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">2</div>
           <div>
             <h3 class="font-semibold text-lg">Link a position</h3>
             <p class="text-muted text-sm mt-1">Select an open (or recently closed) position from your watched wallets.</p>
           </div>
         </div>
-        <div class="flex gap-5">
+        <div class="flex gap-5 feature-card bg-card/50 border border-border rounded-2xl p-5">
           <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">3</div>
           <div>
             <h3 class="font-semibold text-lg">Post your callout</h3>
             <p class="text-muted text-sm mt-1">Write the thesis. The linked position + live PnL sits right under it.</p>
           </div>
         </div>
-        <div class="flex gap-5">
+        <div class="flex gap-5 feature-card bg-card/50 border border-border rounded-2xl p-5">
           <div class="w-10 h-10 rounded-full bg-accent/20 text-accent flex items-center justify-center font-bold flex-shrink-0">4</div>
           <div>
             <h3 class="font-semibold text-lg">Track & get followed</h3>
@@ -215,14 +307,14 @@
   </section>
 
   <!-- CTA -->
-  <section class="py-24 px-4">
+  <section class="py-24 px-4 relative z-10">
     <div class="max-w-3xl mx-auto text-center">
       <div class="bg-gradient-to-b from-accent/10 to-transparent border border-accent/25 rounded-3xl p-10 sm:p-14 glow">
         <h2 class="text-3xl sm:text-4xl font-bold mb-4">See it in action</h2>
         <p class="text-muted text-lg mb-8 max-w-md mx-auto">
           The interactive demo is live. Post mock callouts, link positions, and watch PnL move.
         </p>
-        <a href="https://callout-demo.memecallout.workers.dev/" class="inline-flex px-10 py-4 rounded-xl bg-accent text-bg font-bold text-lg hover:bg-accent/90 transition glow-strong">
+        <a href="https://callout-demo.memecallout.workers.dev/" class="btn-shine inline-flex px-10 py-4 rounded-xl bg-accent text-bg font-bold text-lg hover:bg-accent/90 transition glow-strong">
           Launch Demo
         </a>
         <p class="text-xs text-muted mt-6">Frontend demo · Real product coming soon</p>
@@ -231,12 +323,14 @@
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-border py-10 px-4">
+  <footer class="border-t border-border py-10 px-4 relative z-10">
     <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="flex items-center gap-2">
-        <div class="w-7 h-7 rounded-lg bg-accent/20 flex items-center justify-center">
-          <span class="text-accent font-bold text-sm">C</span>
-        </div>
+        <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+          <rect width="36" height="36" rx="10" fill="#00f0a0" fill-opacity="0.15"/>
+          <path d="M10 24 L18 8 L26 24" stroke="#00f0a0" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="20" r="3" fill="#00f0a0"/>
+        </svg>
         <span class="font-semibold">Callout</span>
       </div>
       <p class="text-sm text-muted">Memecoin callouts with linked positions & live PnL</p>
